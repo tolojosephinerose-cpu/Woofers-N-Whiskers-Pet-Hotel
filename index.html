@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woofers & Whiskers Pet Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">🐾</div>
+        <span>
+            Woofers & Whiskers Pet Hotel
+            <small>pet hotel • care • comfort</small>
+        </span>
+    </div>
+
+    <nav class="nav">
+        <a href="#care">Our Care</a>
+        <a href="#rooms">Rooms</a> <!-- NEW -->
+        <a href="#stay">The Stay</a>
+        <a href="#reviews">Reviews</a> <!-- NEW -->
+        <a href="#about">About</a> <!-- NEW -->
+        <a href="#contact">Contact</a> <!-- NEW -->
+        <button class="btn light" id="authBtn" type="button">Log in / Sign up</button> <!-- NEW -->
+        <button class="btn" onclick="startBooking()">Book Now ↗</button>
+    </nav>
+</header>
+
+<main id="home">
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">A little getaway for your best friend</div>
+
+        <h1>
+            Big cuddles.<br>
+            <em>Happy paws.</em>
+        </h1>
+
+        <p>
+            Where tails wag, whiskers relax, and every pet
+            gets the love they deserve. Give your furry family
+            a cozy stay filled with care, comfort, and play.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn" onclick="startBooking()">
+                Book Their Stay →
+            </button>
+
+            <a class="btn light" href="#care">
+                Explore Our Care
+            </a>
+        </div>
+
+        <div class="trust">
+            <span>♡ Loving, attentive care</span>
+            <span>✦ Cozy private spaces</span>
+            <span>☼ Daily play & wellness</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="paw">🐾</div>
+
+        <img
+            src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1200&q=85"
+            alt="Happy golden dog"
+        >
+
+        <div class="float-note">
+            A home-away-from-home
+            <small>For the goodest boys & girls 🐶🐱</small>
+        </div>
+    </div>
+</section>
+
+<section class="content" id="care">
+
+    <div class="section-head">
+        <div class="eyebrow">The Good Stuff</div>
+
+        <h2>Care That Feels Like a Hug.</h2>
+
+        <p>
+            From nose-to-tail wellness checks to bubbly baths
+            and tail-wagging playtime, we make every day a happy one.
+        </p>
+    </div>
+
+    <div class="service-grid">
+
+        <article class="service-card">
+            <img
+                src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=85"
+                alt="Dog receiving care"
+            >
+
+            <div>
+                <h3>Healthy & Happy</h3>
+                <p>
+                    Daily wellness check-ins help us keep an eye
+                    on appetite, energy, and your pet's comfort.
+                </p>
+                <span class="tag">HEALTH CHECK-UPS</span>
+            </div>
+        </article>
+
+        <article class="service-card">
+            <img
+                src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=85"
+                alt="Groomed dog"
+            >
+
+            <div>
+                <h3>Freshen Up</h3>
+                <p>
+                    Baths, brushing, and gentle grooming leave
+                    your bestie feeling fresh, fluffy, and fabulous.
+                </p>
+                <span class="tag">BATH & GROOMING</span>
+            </div>
+        </article>
+
+        <article class="service-card">
+            <img
+                src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=900&q=85"
+                alt="Playful dog"
+            >
+
+            <div>
+                <h3>Play All Day</h3>
+                <p>
+                    Supervised play, outdoor breaks, and cozy
+                    quiet time keep every tail and tiny paw content.
+                </p>
+                <span class="tag">PLAYTIME & EXERCISE</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="content" id="rooms">
+
+    <div class="section-head">
+        <div class="eyebrow">Room Details</div>
+        <h2>Find the Right Room.</h2>
+        <p>
+            Every room is cleaned daily and includes bedding, bowls,
+            and a daily wellness check. Tap a room to see photos and details.
+        </p>
+    </div>
+
+    <div class="ww-room-list" id="roomList"></div>
+
+</section>
+
+<div class="banner" id="stay">
+    <div>
+        <h2>They Deserve a Little Vacation, Too.</h2>
+        <p>
+            Choose their cozy room, tell us what they love,
+            and leave the cuddles to us.
+        </p>
+    </div>
+
+    <button class="btn" onclick="startBooking()">
+        Let's Book a Stay →
+    </button>
+</div>
+
+<section class="content" id="reviews">
+
+    <div class="section-head">
+        <div class="eyebrow">Feedback & Reviews</div>
+        <h2>What Pet Parents Say.</h2>
+        <p>Stayed with us? Tell us how it went.</p>
+    </div>
+
+    <div class="ww-review-wrap">
+
+        <div>
+            <p class="ww-avg" id="reviewAvg"></p>
+            <div id="reviewList" class="ww-review-list"></div>
+        </div>
+
+        <form id="reviewForm" class="ww-card" novalidate>
+            <h3>Leave a review</h3>
+
+            <div class="field">
+                <label for="rvName">Your name *</label>
+                <input id="rvName" placeholder="Your name" required>
+            </div>
+
+            <div class="field">
+                <label for="rvPet">Pet’s name</label>
+                <input id="rvPet" placeholder="e.g. Max">
+            </div>
+
+            <div class="field">
+                <label>Rating *</label>
+                <div class="ww-stars" id="rvStars" role="radiogroup" aria-label="Rating">
+                    <button type="button" data-v="1" role="radio" aria-label="1 star">★</button>
+                    <button type="button" data-v="2" role="radio" aria-label="2 stars">★</button>
+                    <button type="button" data-v="3" role="radio" aria-label="3 stars">★</button>
+                    <button type="button" data-v="4" role="radio" aria-label="4 stars">★</button>
+                    <button type="button" data-v="5" role="radio" aria-label="5 stars">★</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="rvText">Your feedback *</label>
+                <textarea id="rvText" placeholder="How was their stay?" required></textarea>
+            </div>
+
+            <div class="error" id="rvErr">
+                Please add your name, a star rating, and your feedback.
+            </div>
+
+            <button class="btn" type="submit">Post review</button>
+        </form>
+
+    </div>
+</section>
+
+<section class="content" id="about">
+
+    <div class="section-head">
+        <div class="eyebrow">About Us</div>
+        <h2>A Home Away From Home.</h2>
+        <p>
+            Woofers & Whiskers is a pet hotel built around one idea: pets
+            settle in best when they are watched closely and loved a lot.
+            Our team checks in on appetite, energy, and mood every day, and
+            we tailor each stay to the pet it is for.
+        </p>
+    </div>
+
+    <div class="ww-facts">
+        <div><strong>Check-in</strong><span>8:00 AM – 6:00 PM</span></div>
+        <div><strong>Check-out</strong><span>Before 12:00 NN</span></div>
+        <div><strong>Required</strong><span>Up-to-date vaccination record</span></div>
+    </div>
+</section>
+
+<section class="content" id="contact">
+
+    <div class="section-head">
+        <div class="eyebrow">Contact Us</div>
+        <h2>Say Hello.</h2>
+        <p>Questions about a room, a special diet, or pickup? Send us a message.</p>
+    </div>
+
+    <div class="ww-contact-wrap">
+
+        <div class="ww-card ww-contact-info">
+            <h3>Find us</h3>
+            <p><strong>Address</strong><br>[Your street, barangay, city]</p>
+            <p><strong>Phone / Viber</strong><br>[09XX XXX XXXX]</p>
+            <p>
+                <strong>Email</strong><br>
+                <a href="mailto:hello@woofersandwhiskers.example">hello@woofersandwhiskers.example</a>
+            </p>
+            <p><strong>Facebook / Instagram</strong><br>[@yourpagehere]</p>
+        </div>
+
+        <form id="contactForm" class="ww-card" novalidate>
+            <div class="field">
+                <label for="ctName">Your name *</label>
+                <input id="ctName" required>
+            </div>
+
+            <div class="field">
+                <label for="ctEmail">Email *</label>
+                <input id="ctEmail" type="email" required>
+            </div>
+
+            <div class="field">
+                <label for="ctMsg">Message *</label>
+                <textarea id="ctMsg" required></textarea>
+            </div>
+
+            <div class="error" id="ctErr">
+                Please fill in your name, a valid email, and your message.
+            </div>
+
+            <button class="btn" type="submit">Send message</button>
+        </form>
+
+    </div>
+</section>
+
+</main>
+
+<section class="booking" id="booking">
+
+    <div class="booking-top">
+        <div class="eyebrow">Your Pet's Little Getaway</div>
+        <h2>Let's Plan Their Stay.</h2>
+        <p>A few details help us make their visit extra special.</p>
+    </div>
+
+    <div class="progress" id="progress">
+        <span class="done"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="step-labels">
+        <span class="current">01 Pet Info</span>
+        <span>02 Care Choices</span>
+        <span>03 Room & Dates</span>
+        <span>04 Confirm & Pay</span>
+    </div>
+
+    <form id="bookingForm" onsubmit="return false">
+
+        <div class="form-card step" data-step="0">
+
+            <h3>First, Meet Our Guest 🐾</h3>
+            <p class="sub">
+                Tell us a little about your pet so we can
+                make them feel right at home.
+            </p>
+
+            <div class="grid2">
+
+                <div class="field">
+                    <label>Pet Name *</label>
+                    <input id="petName" placeholder="e.g. Max, Luna" required>
+                </div>
+
+                <div class="field">
+                    <label>Species *</label>
+                    <select id="species" required>
+                        <option value="">Choose one</option>
+                        <option>Dog</option>
+                        <option>Cat</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field hidden" id="otherSpeciesWrap">
+                    <label>Other Species</label>
+                    <input id="otherSpecies" placeholder="Specify species">
+                </div>
+
+                <div class="field">
+                    <label>Breed *</label>
+                    <input id="breed" placeholder="e.g. Shih Tzu, Aspin, Persian" required>
+                </div>
+
+                <div class="field">
+                    <label>Gender *</label>
+                    <select id="gender" required>
+                        <option value="">Choose one</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Spayed / Neutered? *</label>
+                    <select id="fixed" required>
+                        <option value="">Choose one</option>
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Age *</label>
+                    <input id="age" type="number" min="0" placeholder="Enter age" required>
+                </div>
+
+                <div class="field">
+                    <label>Age Unit</label>
+                    <select id="ageUnit">
+                        <option>Months</option>
+                        <option>Years</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Weight / Size Category *</label>
+                    <select id="weight" required>
+                        <option value="">Choose size</option>
+                        <option>Small (Under 10 kg)</option>
+                        <option>Medium (10–25 kg)</option>
+                        <option>Large (26–40 kg)</option>
+                        <option>Extra-Large (Over 40 kg)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Vaccination Status *</label>
+                    <select id="vaccine" required>
+                        <option value="">Choose status</option>
+                        <option>Up-to-date (Anti-Rabies, 5-in-1 / 4-in-1, Kennel Cough)</option>
+                        <option>Incomplete / Due for booster</option>
+                        <option>Unvaccinated</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="group-label">
+                Temperament / Behavior — Select All That Apply
+            </div>
+
+            <div class="choice-grid">
+                <label class="choice">
+                    <input type="checkbox" name="temper" value="Friendly with people">
+                    Friendly with people
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="temper" value="Friendly with other pets">
+                    Friendly with other pets
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="temper" value="Shy / Anxious">
+                    Shy / Anxious
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="temper" value="Aggressive / Reactive">
+                    Aggressive / Reactive
+                    <small>Requires solo handling</small>
+                </label>
+            </div>
+
+            <div class="field">
+                <label>Feeding Schedule *</label>
+                <select id="basicFeed" required>
+                    <option value="">Choose schedule</option>
+                    <option>Once a day</option>
+                    <option>Twice a day (Morning & Evening)</option>
+                    <option>Three times a day</option>
+                    <option>Free-feeding / Custom schedule</option>
+                </select>
+            </div>
+
+            <div class="error" id="err0">
+                Please complete all required pet information.
+            </div>
+
+        </div>
+
+        <div class="form-card step hidden" data-step="1">
+
+            <h3>Pick Their Kind of Care ✨</h3>
+            <p class="sub">
+                Choose the extras that will make their stay
+                feel just right.
+            </p>
+
+            <div class="group-label">Pet Grooming</div>
+
+            <div class="choice-grid">
+
+                <label class="choice">
+                    <input type="radio" name="groom" value="None (Boarding only)" checked>
+                    None
+                    <small>Boarding only</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="groom" value="Basic Bath & Blow-Dry">
+                    Basic Bath & Blow-Dry
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="groom" value="Full Grooming">
+                    Full Grooming
+                    <small>Bath, haircut, nail trim, ear cleaning</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="groom" value="Nail Trimming & Paw Care only">
+                    Nail Trimming & Paw Care only
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="groom" value="Deshedding / Flea & Tick Treatment Bath">
+                    Deshedding / Flea & Tick Treatment Bath
+                </label>
+
+            </div>
+
+            <div class="group-label">Pet Feeding — Food Source</div>
+
+            <div class="choice-grid">
+
+                <label class="choice">
+                    <input type="radio" name="food" value="Owner-provided food (labeled portions)" checked>
+                    Owner-provided food
+                    <small>Labeled portions</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="food" value="House dry kibble">
+                    House dry kibble
+                    <small>Standard facility diet</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="food" value="House wet/mixed food">
+                    House wet / mixed food
+                </label>
+
+            </div>
+
+            <div class="field">
+                <label>Feeding Frequency</label>
+                <select id="feedFrequency">
+                    <option>Once a day</option>
+                    <option selected>Twice a day (Morning & Evening)</option>
+                    <option>Three times a day</option>
+                    <option>Custom schedule (specify in notes)</option>
+                </select>
+            </div>
+
+            <div class="group-label">Playtime & Exercise</div>
+
+            <div class="choice-grid">
+
+                <label class="choice">
+                    <input type="radio" name="play" value="Standard Kennel Breaks" checked>
+                    Standard Kennel Breaks
+                    <small>15–20 minutes outdoor walk, 2x daily</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="play" value="Individual Playtime">
+                    Individual Playtime
+                    <small>30-minute one-on-one play with staff</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="play" value="Group Social Play">
+                    Group Social Play
+                    <small>Supervised, size-matched friendly pets</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="play" value="Indoor / Quiet Enrichment only">
+                    Indoor / Quiet Enrichment
+                    <small>For senior, anxious, or solo pets</small>
+                </label>
+
+            </div>
+
+            <div class="group-label">
+                Health Monitoring — Select All That Apply
+            </div>
+
+            <div class="choice-grid">
+
+                <label class="choice">
+                    <input type="checkbox" name="health" value="Standard Daily Wellness Check" checked>
+                    Standard Daily Wellness Check
+                    <small>Appetite, energy & stool observation</small>
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="health" value="Medication Administration">
+                    Medication Administration
+                    <small>Owner-provided prescription / instructions</small>
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="health" value="Special Dietary / Allergy Monitoring">
+                    Special Dietary / Allergy Monitoring
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="health" value="Senior / Post-Care Extra Observation">
+                    Senior / Post-Care Extra Observation
+                    <small>Frequent staff check-ins</small>
+                </label>
+
+            </div>
+
+            <div class="field">
+                <label>Care Notes / Medication Instructions</label>
+                <textarea id="careNotes" placeholder="Anything our caring team should know?"></textarea>
+            </div>
+
+        </div>
+
+        <div class="form-card step hidden" data-step="2">
+
+            <h3>Choose Their Cozy Corner 🏡</h3>
+            <p class="sub">
+                Select a room and your preferred check-in
+                and check-out dates.
+            </p>
+
+            <div class="room-grid">
+
+                <label class="room">
+                    <input type="radio" name="room" value="Standard Kennel / Cozy Cabin" data-price="525" checked>
+                    <h4>Standard Kennel / Cozy Cabin</h4>
+                    <p>
+                        Best for small to medium dogs under 15 kg.
+                        1 pet per unit. Ventilated enclosure,
+                        clean bedding, bowls, and 2 daily relief walks.
+                    </p>
+                    <span class="price">₱450–₱600 / night</span>
+                </label>
+
+                <label class="room">
+                    <input type="radio" name="room" value="Deluxe Private Suite" data-price="1025">
+                    <h4>Deluxe Private Suite</h4>
+                    <p>
+                        Best for medium to large dogs or same-family
+                        pets. Up to 2 pets. Spacious room,
+                        orthopedic bed, air-conditioning, and 3 daily sessions.
+                    </p>
+                    <span class="price">₱850–₱1,200 / night</span>
+                </label>
+
+                <label class="room">
+                    <input type="radio" name="room" value="VIP Executive Room" data-price="1750">
+                    <h4>VIP Executive Room</h4>
+                    <p>
+                        Best for large breeds, anxious pets,
+                        or extended stays. Up to 3 pets.
+                        Extra-large private AC room and 1-on-1 playtime.
+                    </p>
+                    <span class="price">₱1,500–₱2,000 / night</span>
+                </label>
+
+                <label class="room">
+                    <input type="radio" name="room" value="Cat Condo (Feline-Only Wing)" data-price="475">
+                    <h4>Cat Condo (Feline-Only Wing)</h4>
+                    <p>
+                        For cats in a quiet, dog-free zone.
+                        1–2 same-owner cats. Multi-tier condo,
+                        resting shelves, litter area, and AC.
+                    </p>
+                    <span class="price">₱400–₱550 / night</span>
+                </label>
+
+            </div>
+
+            <div class="grid2">
+
+                <div class="field">
+                    <label>Check-in Date *</label>
+                    <input id="checkin" type="date" required>
+                </div>
+
+                <div class="field">
+                    <label>Check-out Date *</label>
+                    <input id="checkout" type="date" required>
+                </div>
+
+                <div class="field">
+                    <label>Owner / Guardian Name *</label>
+                    <input id="owner" placeholder="Your full name" required>
+                </div>
+
+                <div class="field">
+                    <label>Contact Number *</label>
+                    <input id="phone" type="tel" placeholder="09XX XXX XXXX" required>
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input id="email" type="email" placeholder="you@example.com">
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label>Additional Requests</label>
+                <textarea id="extraNotes" placeholder="Pickup notes or other requests..."></textarea>
+            </div>
+
+            <div class="error" id="err2">
+                Please enter the required details and a valid check-out date.
+            </div>
+
+            <div class="summary" id="priceSummary">
+                <strong>Stay Estimate</strong>
+                <p>Select dates to see your estimated boarding total.</p>
+            </div>
+
+        </div>
+
+        <!-- PAGE 4: CONFIRMATION & PAYMENT -->
+        <div class="form-card step hidden" data-step="3">
+
+            <div class="thanks" id="confirmContent">
+                <div class="emoji">🐶 💛 🐱</div>
+
+                <h2>One Last Little Check!</h2>
+
+                <p>
+                    Review the details below, choose how you'd like to pay,
+                    and send your booking request. Our team can confirm
+                    availability and special arrangements with you.
+                </p>
+            </div>
+
+            <div class="summary" id="finalSummary"></div>
+
+            <div class="group-label">How would you like to pay?</div>
+
+            <div class="choice-grid" id="payMethods">
+                <label class="choice">
+                    <input type="radio" name="pay" value="Cash" checked>
+                    Cash
+                    <small>Pay at check-in</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="pay" value="GCash">
+                    GCash
+                    <small>Send via QR or number</small>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="pay" value="BDO">
+                    BDO Bank Transfer
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="pay" value="Other bank">
+                    Other Bank Account
+                    <small>InstaPay / PESONet</small>
+                </label>
+            </div>
+
+            <div class="ww-pay-panel" id="payPanel"></div>
+
+            <div class="field hidden" id="payProof">
+                <label for="payRef">Reference number *</label>
+                <input id="payRef" placeholder="From your payment receipt">
+            </div>
+
+            <p class="sub">
+                By submitting, you confirm that the information
+                provided is accurate. Your reservation is confirmed
+                once the hotel contacts you.
+            </p>
+
+            <div class="error" id="err3">
+                Please go back and complete the required information.
+            </div>
+
+        </div>
+
+        <div class="form-actions" id="formActions">
+
+            <button
+                type="button"
+                class="btn light"
+                id="backBtn"
+                onclick="prevStep()"
+                style="visibility:hidden"
+            >
+                ← Back
+            </button>
+
+            <button
+                type="button"
+                class="btn"
+                id="nextBtn"
+                onclick="nextStep()"
+            >
+                Continue →
+            </button>
+
+        </div>
+
+    </form>
+</section>
+
+<footer class="footer">
+    © 2026 Woofers & Whiskers Pet Hotel
+    · Made with love and lots of belly rubs 🐾
+</footer>
+
+<dialog id="authDialog" class="ww-dialog" aria-labelledby="authTitle">
+    <button class="ww-close" type="button" id="authClose" aria-label="Close">×</button>
+
+    <div class="ww-tabs" role="tablist">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true">Log in</button>
+        <button type="button" role="tab" id="tabSignup" aria-selected="false">Sign up</button>
+    </div>
+
+    <h3 id="authTitle">Welcome back</h3>
+
+    <form id="authForm" novalidate>
+        <div class="field hidden" id="auName">
+            <label for="auNameIn">Full name *</label>
+            <input id="auNameIn" autocomplete="name">
+        </div>
+
+        <div class="field">
+            <label for="auEmail">Email *</label>
+            <input id="auEmail" type="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+            <label for="auPass">Password *</label>
+            <input id="auPass" type="password" minlength="8" autocomplete="current-password" required>
+        </div>
+
+        <div class="error" id="authErr"></div>
+
+        <button class="btn" type="submit" id="authSubmit">Log in</button>
+    </form>
+</dialog>
+
+<dialog id="roomDialog" class="ww-dialog ww-room-dialog" aria-labelledby="rmTitle">
+    <button class="ww-close" type="button" id="rmClose" aria-label="Close">×</button>
+
+    <div class="ww-gallery">
+        <img id="rmMain" alt="">
+        <button class="ww-nav prev" type="button" id="rmPrev" aria-label="Previous photo">‹</button>
+        <button class="ww-nav next" type="button" id="rmNext" aria-label="Next photo">›</button>
+        <span class="ww-photo-count" id="rmCount"></span>
+    </div>
+
+    <div class="ww-thumbs" id="rmThumbs"></div>
+
+    <div class="ww-room-info">
+        <h3 id="rmTitle"></h3>
+        <p class="ww-price" id="rmPrice"></p>
+        <p id="rmDesc"></p>
+        <ul id="rmFeatures"></ul>
+        <button class="btn" type="button" id="rmBook">Book this room</button>
+    </div>
+</dialog>
+
+<div class="ww-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    console.log("Supabase library:", window.supabase);
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
